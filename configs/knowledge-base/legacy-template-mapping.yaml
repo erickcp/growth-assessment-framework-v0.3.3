@@ -1,0 +1,189 @@
+knowledge_base:
+  source: Plan de Carrera IT - Template
+  purpose: Mapear métricas históricas hacia las dimensiones modernas del Growth Assessment Framework.
+
+dimensions:
+  delivery_execution:
+    label: Delivery & Execution
+    weight: 25
+    description: Capacidad de ejecutar compromisos, dar visibilidad, resolver bloqueos, operar bajo presión y sostener entregas confiables.
+    mapped_items:
+      - metric: Cumplir con las asignaciones
+        source_group: Compromiso/Responsabilidad
+        critical: false
+        description: Completar tareas acordes al nivel y directrices del líder.
+        rationale: Representa ejecución directa y cumplimiento del compromiso.
+      - metric: Da visibilidad
+        source_group: Compromiso/Responsabilidad
+        critical: false
+        description: Informar avances, bloqueos o término de tareas.
+        rationale: La visibilidad es clave para mantener delivery confiable.
+      - metric: Capacidad de aprendizaje
+        source_group: Compromiso/Responsabilidad
+        critical: false
+        description: Incorporar nuevos conocimientos y aplicarlos.
+        rationale: Permite sostener ejecución en contextos cambiantes.
+      - metric: Pedir ayuda cuando sea necesario
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        description: Entender cuándo un problema supera su alcance y pedir apoyo.
+        rationale: Evita bloqueos y protege el flujo de trabajo.
+      - metric: Resolutividad en situaciones de crisis
+        source_group: Comunicación y Trabajo en Equipo
+        critical: true
+        secondary_dimension: technical_excellence
+        description: Actuar ante errores críticos y conocer procedimientos.
+        rationale: Mide capacidad de ejecución bajo presión y continuidad operativa.
+      - metric: Capacidad de manejar la presión
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        description: Resolver de forma rápida y eficiente en escenarios críticos.
+        rationale: Impacta directamente en ejecución y continuidad.
+      - metric: Promueve la metodología
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        secondary_dimension: behavioral_impact
+        description: Promover orden, organización y mejora del proceso.
+        rationale: Aporta previsibilidad y disciplina de ejecución.
+
+  technical_excellence:
+    label: Technical Excellence
+    weight: 30
+    description: Profundidad técnica, calidad de soluciones, troubleshooting, arquitectura, operación de herramientas y diseño sostenible.
+    mapped_items:
+      - metric: Puede desarrollar una aplicación de 0
+        source_group: Calidad Técnica
+        critical: false
+        description: Crear una solución desde cero hasta producción usando estándares.
+        rationale: Mide capacidad técnica end-to-end.
+      - metric: Tiene conocimientos de tests unitarios y los implementa
+        source_group: Calidad Técnica
+        critical: false
+        description: Entender e implementar pruebas.
+        rationale: Refuerza calidad técnica y confiabilidad.
+      - metric: Puede evaluar alternativas
+        source_group: Calidad Técnica
+        critical: false
+        description: Comparar opciones por calidad, valor, escalabilidad e iterabilidad.
+        rationale: Mide criterio técnico y toma de decisiones.
+      - metric: Puede hacer aplicaciones mantenibles y componentes reutilizables
+        source_group: Calidad Técnica
+        critical: false
+        description: Llevar mantenibilidad y reutilización a la práctica.
+        rationale: Mide diseño técnico sostenible.
+      - metric: Conoce y entiende distintos patrones de arquitectura
+        source_group: Calidad Técnica
+        critical: false
+        description: Evaluar ventajas, desventajas y trade-offs.
+        rationale: Mide arquitectura y diseño.
+      - metric: Conoce aspectos relacionados a Kubernetes
+        source_group: Calidad Técnica
+        critical: false
+        description: Despliegues y detección de errores.
+        rationale: Mide operación técnica moderna.
+      - metric: Puede resolver problemas de performance
+        source_group: Calidad Técnica
+        critical: false
+        description: Diagnosticar causas de performance y resolverlas.
+        rationale: Mide troubleshooting avanzado.
+      - metric: Puede resolver problemas de arquitectura
+        source_group: Calidad Técnica
+        critical: false
+        description: Llevar arquitectura conceptual a práctica.
+        rationale: Mide profundidad técnica.
+      - metric: Nociones avanzadas del lenguaje y frameworks
+        source_group: Calidad Técnica
+        critical: false
+        description: Runtime, memoria, threading, frameworks.
+        rationale: Mide expertise técnico.
+      - metric: Entiende cómo funcionan las herramientas que usa
+        source_group: Calidad Técnica
+        critical: true
+        secondary_dimension: ownership_mindset
+        description: No solo usar herramientas, sino entenderlas.
+        rationale: Mide profundidad real y criterio operativo.
+
+  ownership_mindset:
+    label: Ownership & Platform/Product Mindset
+    weight: 25
+    description: Autonomía, criterio, visión sistémica, pensamiento de producto/plataforma, mejora continua y responsabilidad sobre impacto.
+    mapped_items:
+      - metric: Compromiso con su trabajo / Autogestiona
+        source_group: Compromiso/Responsabilidad
+        critical: false
+        description: Entender alcance, consecuencias e impacto del trabajo.
+        rationale: Mide ownership real y responsabilidad sobre resultados.
+      - metric: Sabe diferenciar desafíos técnicos de desafíos de negocio
+        source_group: Compromiso/Responsabilidad
+        critical: true
+        secondary_dimension: delivery_execution
+        description: Balancear calidad, tiempo y scope.
+        rationale: Mide criterio de producto/negocio y toma de decisiones.
+      - metric: Piensa en el contexto
+        source_group: Calidad Técnica
+        critical: false
+        description: Considerar dependencias, riesgos y entorno.
+        rationale: Mide pensamiento sistémico.
+      - metric: Tiene visión de la arquitectura
+        source_group: Calidad Técnica
+        critical: true
+        description: Entender componentes, trade-offs, tráfico, degradación y camino crítico.
+        rationale: Mide ownership del sistema.
+      - metric: Propone iniciativas de arquitectura
+        source_group: Calidad Técnica
+        critical: false
+        description: Proponer mejoras con impacto en arquitectura actual.
+        rationale: Mide mejora continua y ownership técnico.
+      - metric: Autonomía en resolución de tareas / Independencia técnica
+        source_group: Calidad Técnica
+        critical: true
+        description: Trabajar sin depender de referente y tomar buenas decisiones.
+        rationale: Mide madurez y ownership técnico.
+      - metric: Experiencia en varios proyectos
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        secondary_dimension: behavioral_impact
+        description: Entender equipos grandes, dependencias, riesgos e impacto organizacional.
+        rationale: Mide visión más allá de la tarea individual.
+      - metric: Capacidad de explicar algo a diferentes niveles y áreas
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        secondary_dimension: behavioral_impact
+        description: Explicar a perfiles junior, senior, producto o negocio.
+        rationale: Mide capacidad de escalar conocimiento e impacto.
+
+  behavioral_impact:
+    label: Behavioral Impact
+    weight: 20
+    description: Comunicación, colaboración, actitud, feedback, relaciones de trabajo y capacidad de elevar al equipo.
+    mapped_items:
+      - metric: Escucha activa
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        description: Observar e incorporar buenas prácticas de personas con más experiencia.
+        rationale: Mide apertura, aprendizaje social y colaboración.
+      - metric: Mostrarse participativo
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        description: Proponer, escuchar, opinar y demostrar interés.
+        rationale: Mide actitud e involucramiento.
+      - metric: Comunicativo
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        description: Comunicación en reuniones y día a día.
+        rationale: Mide claridad y coordinación.
+      - metric: Comparte conocimiento / Enseña
+        source_group: Comunicación y Trabajo en Equipo
+        critical: true
+        description: Compartir experiencias y conocimientos proactivamente.
+        rationale: Mide impacto sobre otros y contribución al aprendizaje colectivo.
+      - metric: Buen trato y predisposición con otras áreas
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        description: Relación positiva con pares y otras áreas.
+        rationale: Mide colaboración transversal.
+      - metric: Compromiso grupal
+        source_group: Comunicación y Trabajo en Equipo
+        critical: false
+        description: Ayudar en asignaciones de otros cuando puede aportar.
+        rationale: Mide colaboración y espíritu de equipo.

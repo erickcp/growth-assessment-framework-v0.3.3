@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Growth Assessment Framework v0.3.3</title>
+  <meta name="description" content="Framework de evaluación de crecimiento profesional para equipos de ingeniería IT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header>
+    <h1>Growth Assessment Framework v0.3.3</h1>
+    <p>YAML dinámico · Self Assessment · Radar Chart · Legacy Template Mapping</p>
+  </header>
+
+  <main>
+    <div class="grid">
+
+      <!-- Left Panel: Configuration & Assessment -->
+      <section class="card" id="configPanel">
+        <h2>Configuración</h2>
+
+        <div class="row">
+          <div>
+            <label for="configSelector">Config</label>
+            <select id="configSelector">
+              <option value="configs/legacy-it-career-compatible.yaml">Legacy IT Career Compatible</option>
+              <option value="configs/platform-engineering.yaml">Platform Engineering</option>
+              <option value="configs/software-engineering.yaml">Software Engineering</option>
+              <option value="configs/devsecops.yaml">DevSecOps</option>
+            </select>
+          </div>
+          <div>
+            <label for="customYaml">YAML custom</label>
+            <input id="customYaml" type="file" accept=".yaml,.yml">
+          </div>
+          <div>
+            <label>&nbsp;</label>
+            <div style="display:flex;gap:8px;">
+              <button onclick="loadSelectedConfig()">Cargar</button>
+              <button onclick="loadCustomConfig()">Custom</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="configStatus" class="mini">Sin configuración.</p>
+
+        <!-- Criteria-Based Evaluation -->
+        <div class="criteria-section" id="criteriaSection">
+          <h3>📋 Evaluación por Criterios</h3>
+          <div class="criteria-loader">
+            <div>
+              <label for="criteriaSelector">Template de criterios</label>
+              <select id="criteriaSelector">
+                <option value="">— Ninguno —</option>
+                <option value="configs/knowledge-base/legacy-template-mapping.yaml" selected>Legacy IT Template</option>
+              </select>
+            </div>
+            <div>
+              <label for="customCriteria">Criterios custom</label>
+              <input id="customCriteria" type="file" accept=".yaml,.yml">
+            </div>
+            <button onclick="loadSelectedCriteria()">Cargar criterios</button>
+            <button onclick="loadCustomCriteriaFile()">Subir custom</button>
+          </div>
+          <div id="criteriaApp">
+            <!-- Dynamic criteria form rendered by JS -->
+          </div>
+        </div>
+
+        <div id="app">
+          <!-- Dynamic content rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Right Panel: Results -->
+      <aside class="card" id="resultPanel">
+        <h2>Resultado</h2>
+        <div class="big" id="finalScore">0.00</div>
+        <h3 id="decision" class="hold">Pendiente</h3>
+        <p id="decisionText" class="mini"></p>
+
+        <h3>Radar</h3>
+        <div class="canvas-wrapper">
+          <canvas id="radarChart" width="460" height="360"></canvas>
+        </div>
+        <div class="radar-legend">
+          <span class="legend-item"><span class="legend-dot self-dot"></span> Self</span>
+          <span class="legend-item"><span class="legend-dot leader-dot"></span> Leader</span>
+        </div>
+
+        <h3>Gap Analysis</h3>
+        <div id="gapTable"></div>
+
+        <h3>Base de conocimiento</h3>
+        <div id="knowledgeBase" class="mini"></div>
+
+        <h3>Resumen Confluence</h3>
+        <textarea id="summary"></textarea>
+
+        <div class="actions-row">
+          <button onclick="evaluateAssessment()">Recalcular</button>
+          <button onclick="downloadJSON()">Export JSON</button>
+          <button id="exportPdfBtn" onclick="exportPDF()" class="btn-pdf">⬇ Export PDF</button>
+          <button onclick="copySummary()">Copiar resumen</button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-yaml@4/dist/js-yaml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
